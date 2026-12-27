@@ -1,0 +1,60 @@
+---
+title: Commands
+description: Everything the sabbura command does.
+---
+
+Run these inside a project, with `npx sabbura`, `bunx sabbura` or `pnpm sabbura`. `[video]` is the name of its folder. Leave it out while there is only one.
+
+## Make a video
+
+| Command | What it does | Options |
+| --- | --- | --- |
+| `new <folder> ["Title"]` | Starts another video | |
+| `dev [video]` | Shows it in the browser while you change it | |
+| `render [video]` | Makes the mp4 | `--out file`, `--composition id` |
+| `sheet [video]` | One picture with moments of the video | `--count 6`, `--composition id` |
+
+Anything after `--` goes to Remotion. Your option wins when Sabbura sets the same one. This makes a small draft of the first 90 frames:
+
+```bash
+npx sabbura render -- --scale=0.5 --frames=0-89
+```
+
+## Voice
+
+| Command | What it does | Options |
+| --- | --- | --- |
+| `voice [video]` | Reads the script aloud with ElevenLabs | `--dry` |
+| `recording <file> [video]` | Adds your voice or camera recording | `--full 0,3`, `--hold 2` |
+| `transcribe <file> [video]` | The same, and finds the word times | `--language ar`, `--full 0,3`, `--hold 2` |
+| `estimate [video]` | Guesses the word times from the script | `--rate 2.4` words a second |
+| `check [video]` | Compares each drawing with its word | `--export SYNCED` |
+
+`--hold` keeps the board on screen for some seconds after the recording ends.
+
+## Teleprompter
+
+| Command | What it does |
+| --- | --- |
+| `teleprompter [video]` | Opens it |
+| `teleprompter add [video]` | Makes a script from `src/narration.ts` |
+| `teleprompter page [video]` | One HTML file for a phone |
+| `teleprompter export [video]` | Markdown and PDF |
+| `teleprompter mcp` | A server for AI assistants |
+
+## Settings and checks
+
+| Command | What it does | Options |
+| --- | --- | --- |
+| `setup` | Asks the setup questions again | `--yes` and the flags in `setup --help` |
+| `doctor` | Checks the packages and keys | |
+| `shape [video]` | Prepares Arabic letters. The other commands do it for you | |
+| `overlaps [video]` | Lists drawings that sit on each other | `--export SYNCED`, `--stage x,y,w,h` |
+
+## With other editors
+
+| Command | What it does | Options |
+| --- | --- | --- |
+| `clavid [video]` | Writes a timeline for the [Clavid](https://clavid.aliturki.com) video editor | `--presenter asset`, `--voice asset` |
+| `presenter-proxy [video]` | Makes the copies of your recording that timeline needs. Needs ffmpeg on your computer | `--recording file` |
+| `retime <timeline> <old-edits> <new-edits> [video]` | Moves word times to a new cut of the same recording | `--hold 3` |

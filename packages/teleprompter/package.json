@@ -1,0 +1,62 @@
+{
+  "name": "sabbura-teleprompter",
+  "version": "0.1.0-alpha.1",
+  "description": "Teleprompter for any video: a JSON manifest in, a reading page out, line edits saved back as versions",
+  "license": "Apache-2.0",
+  "author": "Ali Turki",
+  "homepage": "https://sabbura.aliturki.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/sabbura.git",
+    "directory": "packages/teleprompter"
+  },
+  "bugs": {
+    "url": "https://github.com/anbturki/sabbura/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "sabbura-teleprompter": "dist/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./page": "./app/embed.ts",
+    "./kalam": "./src/kalam.ts",
+    "./teleprompter.css": "./src/teleprompter.css",
+    "./app.css": "./app/app.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "app",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "bun ../../scripts/build.ts teleprompter",
+    "dev": "bun scripts/cli.ts serve",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.2.0",
+    "@modelcontextprotocol/server": "2.3.1",
+    "hono": "5.0.6",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "5.9.3"
+  }
+}

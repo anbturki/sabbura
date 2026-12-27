@@ -1,0 +1,31 @@
+{
+  "name": "sabbura-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "@remotion/cli": "4.0.551",
+    "@types/bun": "latest",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.551",
+    "sabbura": "workspace:*",
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "bun run --filter '*' typecheck && tsc -p examples/water-cycle",
+    "test": "bun run --filter 'sabbura-teleprompter' test && bun test ./tests/create.test.ts",
+    "pack": "bun scripts/pack.ts",
+    "changeset": "changeset",
+    "version:packages": "changeset version && bun install",
+    "sabbura": "node packages/handwriting/dist/cli.js",
+    "site:media": "bun run build && bun scripts/site-media.ts"
+  }
+}

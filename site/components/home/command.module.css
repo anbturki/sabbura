@@ -1,0 +1,46 @@
+.command {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 34rem;
+  border-radius: 0.3rem;
+  background: var(--board-raised);
+  color: var(--board-ink);
+  overflow: hidden;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.copy {
+  min-width: 7.5rem;
+  padding: 0 1rem;
+  background: var(--board-ink);
+  color: var(--board);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: #ffffff;
+}
+
+.copy:focus-visible {
+  outline: 3px solid var(--board);
+  outline-offset: -6px;
+}
+
+@media (max-width: 30rem) {
+  .command {
+    flex-direction: column;
+  }
+  .copy {
+    min-height: 2.75rem;
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "sabbura",
+  "version": "0.1.0-alpha.1",
+  "description": "Draws handwritten board videos with Remotion, in English and Arabic, and the sabbura command",
+  "license": "Apache-2.0",
+  "author": "Ali Turki",
+  "homepage": "https://sabbura.aliturki.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/sabbura.git",
+    "directory": "packages/handwriting"
+  },
+  "bugs": {
+    "url": "https://github.com/anbturki/sabbura/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "sabbura": "dist/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./local-only": "./dist/local-only.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "bun ../../scripts/build.ts handwriting",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@clack/prompts": "1.9.0",
+    "@remotion/paths": "4.0.551",
+    "esbuild": "0.28.1",
+    "harfbuzzjs": "1.6.3",
+    "magicast": "0.6.0",
+    "roughjs": "4.6.6"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "lucide": "1.48.0",
+    "react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

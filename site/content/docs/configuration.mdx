@@ -1,0 +1,96 @@
+---
+title: Configuration
+description: Every setting, its default, and the keys.
+---
+
+Settings live in `sabbura.config.ts`. None is required: an empty `defineConfig({})` works. A value Sabbura does not know stops the command and says which values it accepts.
+
+```ts title="sabbura.config.ts"
+import { defineConfig } from "sabbura";
+
+export default defineConfig({
+  language: "ar",
+  frame: { shape: "vertical", fps: 30 },
+  board: { color: "slate" },
+  pen: { color: "white", accent: "pink", writeSpeed: 900 },
+});
+```
+
+`npx sabbura setup` changes the settings marked "Asked". Edit the file for the others.
+
+## Video
+
+| Setting | Default | Values | Asked |
+| --- | --- | --- | --- |
+| `language` | `"en"` | `"en"`, `"ar"` | Yes |
+| `videosDir` | `"videos"` | A folder inside the project | Yes |
+| `frame.shape` | `"landscape"` | `"landscape"` 1920x1080, `"vertical"` 1080x1920, `"square"` 1080x1080 | Yes |
+| `frame.fps` | `30` | `24`, `25`, `30`, `50`, `60` | Yes |
+
+## Board and pens
+
+| Setting | Default | Values | Asked |
+| --- | --- | --- | --- |
+| `board.color` | `"black"` | `"black"`, `"slate"`, `"blueprint"` | Yes |
+| `board.grid` | `false` | `true` shows a faint grid | |
+| `pen.color` | `"white"` | `"white"`, `"yellow"`, `"pink"`, `"green"`, `"blue"`, `"red"`, `"gray"` | Yes |
+| `pen.accent` | `"yellow"` | The same colours | Yes |
+| `pen.width` | `4.5` | 0.5 to 40 pixels | |
+| `pen.writeSpeed` | `800` | 50 to 20000 pixels a second, for words | |
+| `pen.sketchSpeed` | `1600` | 50 to 20000 pixels a second, for shapes | |
+| `pen.wobble` | `1` | 0 to 5. `0` is as straight as a ruler | |
+| `pen.seed` | `7` | From 1. Another number draws the same shapes a little differently | |
+| `pen.nib` | `true` | `false` hides the bright dot at the pen's tip | |
+| `arabicFont` | `"aref-ruqaa"` | `"aref-ruqaa"`, `"marhey"` | |
+
+The setup offers only pens that stay readable on the board you chose.
+
+## Sound and presenter
+
+| Setting | Default | Values | Asked |
+| --- | --- | --- | --- |
+| `sound.pen` | `true` | `false` turns off the scratch of the pen | |
+| `sound.volume` | `0.2` | 0 to 1 | |
+| `presenter.diameter` | `220` | 40 to 1080 pixels | |
+| `presenter.margin` | `40` | 0 to 500 pixels from the corner | |
+
+## Voice
+
+| Setting | Default | Values | Asked |
+| --- | --- | --- | --- |
+| `narration.source` | `"none"` | `"none"`, `"recording"`, `"elevenlabs"` | Yes |
+| `narration.voiceId` | `""` | A voice of your ElevenLabs account. Required for `sabbura voice` | Yes |
+| `narration.model` | `"eleven_multilingual_v2"` | An ElevenLabs model that speaks your language | Yes |
+| `narration.seed` | `7` | A whole number. Another one reads the script a little differently | |
+| `narration.region` | `"global"` | `"global"`, `"us"`, `"eu"`, `"in"`, `"sg"`. Where ElevenLabs handles your text | |
+| `narration.leadIn` | `1.6` | 0 to 60 seconds before the first word | |
+| `narration.pause` | `0.5` | 0 to 60 seconds between phrases | |
+| `narration.tail` | `1` | 0 to 60 seconds after the last word | |
+| `transcription.provider` | `"none"` | `"none"`, `"cloudflare"` | With a recording |
+| `transcription.model` | `"@cf/openai/whisper-large-v3-turbo"` | This one | |
+
+## Local pages
+
+| Setting | Default | Values | Asked |
+| --- | --- | --- | --- |
+| `studio.port` | `3029` | 1024 to 65535, for `sabbura dev` | |
+| `teleprompter.enabled` | `false` | `true`, `false` | Yes |
+| `teleprompter.port` | `3021` | 1024 to 65535 | |
+
+## Keys
+
+Keys are not settings. They live in `.env.sabbura`, or in the environment, which wins. Do not put them in `.env`: Remotion shows everything in that file to the pages it opens.
+
+| Name | Required for |
+| --- | --- |
+| `ELEVENLABS_API_KEY` | `sabbura voice` |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | `sabbura transcribe` |
+
+## Other variables
+
+| Name | What it does |
+| --- | --- |
+| `SABBURA_DEBUG` | Any value shows where a command stopped |
+| `CHROME_PATH` | The Chrome or Chromium that prints the teleprompter's PDF |
+| `TELEPROMPTER_ROOT` | The folder of scripts for `sabbura-teleprompter mcp`, when `--root` is not given |
+| `TELEPROMPTER_KALAM_URL` | Reads scripts from [Kalam](/docs/teleprompter#scripts-kept-in-kalam) instead of a folder |

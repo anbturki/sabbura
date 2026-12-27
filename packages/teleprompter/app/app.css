@@ -1,0 +1,62 @@
+.app { height: 100%; display: flex; flex-direction: column; }
+.bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid #1f2a36;
+  font: 13px ui-monospace, Menlo, monospace; color: #7c8a9c; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools button {
+  font: 600 13px ui-monospace, Menlo, monospace; color: #f8fafc; background: #121922;
+  border: 1px solid #1f2a36; border-radius: 6px; padding: 7px 11px; cursor: pointer;
+}
+.tools button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+.tools button[aria-pressed="true"] { border-color: #2dd4bf; color: #2dd4bf; }
+.surface { flex: 1; min-height: 0; }
+.tools button:disabled { opacity: 0.4; cursor: default; }
+.versions { display: inline-flex; align-items: center; gap: 6px; color: #2dd4bf; }
+.notice button { margin-inline-start: 12px; font: 600 13px ui-monospace, Menlo, monospace; color: #2dd4bf; background: none; border: 1px solid #2dd4bf; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.notice { margin: 0; padding: 10px 16px; background: #1f2a36; color: #f8fafc; font: 14px system-ui, sans-serif; cursor: pointer; }
+.status { display: flex; align-items: center; justify-content: center; height: 100%; margin: 0; color: #7c8a9c; font: 16px system-ui, sans-serif; }
+.editor-backdrop { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgb(0 0 0 / 0.6); }
+.editor {
+  display: flex; flex-direction: column; gap: 14px; width: min(860px, 100%); max-height: 100%; overflow: auto;
+  padding: 20px; border: 1px solid #1f2a36; border-radius: 10px; background: #121922; color: #f8fafc;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+.editor header { display: flex; justify-content: space-between; gap: 12px; font: 13px ui-monospace, Menlo, monospace; color: #7c8a9c; }
+.editor header strong { color: #f8fafc; }
+.editor textarea {
+  width: 100%; box-sizing: border-box; resize: vertical; padding: 12px; border: 1px solid #3a4656; border-radius: 8px;
+  background: #0b0f14; color: #f8fafc; font: 700 24px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+.editor textarea:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 1px; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.editor-actions .remove { margin-inline-end: auto; }
+.editor button {
+  font: 600 13px ui-monospace, Menlo, monospace; color: #f8fafc; background: #0b0f14;
+  border: 1px solid #3a4656; border-radius: 6px; padding: 8px 12px; cursor: pointer;
+}
+.editor button.primary { border-color: #2dd4bf; color: #2dd4bf; }
+.editor button:disabled { opacity: 0.4; cursor: default; }
+.editor-error { margin: 0; color: #f87171; font-size: 14px; }
+.editor-versions { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.editor-versions li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #1f2a36; border-radius: 8px; }
+.editor-versions li.current { border-color: #2dd4bf; }
+.editor-versions li > div { flex: 1; min-width: 0; }
+.editor-versions small { font: 12px ui-monospace, Menlo, monospace; color: #7c8a9c; }
+.editor-versions p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; }
+.badge { font: 600 12px ui-monospace, Menlo, monospace; color: #2dd4bf; }
+.export { position: relative; }
+.export-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 2; display: flex; flex-direction: column; gap: 6px; min-width: 240px;
+  padding: 10px; border: 1px solid #1f2a36; border-radius: 8px; background: #121922; text-transform: none; letter-spacing: 0;
+}
+.export-menu button { text-align: start; }
+.export-menu label { display: flex; align-items: center; gap: 6px; color: #cbd5e1; font: 13px system-ui, sans-serif; }
+.back { margin-inline-end: 12px; color: #2dd4bf; text-decoration: none; }
+.scripts { display: flex; flex-direction: column; gap: 16px; width: min(720px, 100%); box-sizing: border-box; margin: 0 auto; padding: 32px 16px; color: #f8fafc; font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
+.scripts h1 { margin: 0; font-size: 28px; }
+.scripts ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.scripts a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; color: inherit; text-decoration: none; background: #121922; border: 1px solid #1f2a36; border-radius: 10px; }
+.scripts a:hover, .scripts a:focus-visible { border-color: #2dd4bf; outline: none; }
+.scripts span { font: 13px ui-monospace, Menlo, monospace; color: #7c8a9c; }

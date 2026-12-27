@@ -1,0 +1,4 @@
+{
+  "extends": "../../packages/handwriting/tsconfig.json",
+  "include": ["src"]
+}

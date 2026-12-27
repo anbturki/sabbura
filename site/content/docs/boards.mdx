@@ -1,0 +1,76 @@
+---
+title: Write a board
+description: Steps, pens, shapes, words and Arabic.
+---
+
+A board is a list of steps. The pen does them in order.
+
+```ts title="videos/<name>/src/board.ts"
+import { applySettings, arrow, box, CENTER, draw, pause, write, type Step } from "sabbura";
+import settings from "../../../sabbura.config";
+
+const { pen, accent, writeSpeed, sketchSpeed } = applySettings(settings);
+
+export const BOARD_SCRIPT: Step[] = [
+  draw(box(200, 400, 400, 200, pen), sketchSpeed),
+  draw(write("idea", { x: 400, baseline: 520, size: 60, align: CENTER, ...pen }), writeSpeed),
+  draw(arrow([[640, 500], [900, 500]], accent), sketchSpeed),
+  pause(2),
+];
+```
+
+Call `applySettings` before you draw anything: it sets the hand and the Arabic font. Positions are pixels from the top left. A landscape board is 1920 by 1080.
+
+## Steps
+
+| Step | What happens |
+| --- | --- |
+| `draw(strokes, speed)` | The pen draws, at `speed` pixels a second |
+| `pause(seconds)` | The pen waits |
+| `travel(path, color, seconds)` | A dot runs along a path |
+| `focus(region)` | The camera moves to a part of the board |
+| `together([steps])` | Several steps at once |
+
+## Things to draw
+
+| Function | Draws |
+| --- | --- |
+| `write`, `writeLine` | Words, or a line that mixes English and Arabic |
+| `box`, `ellipse`, `line`, `curve`, `arrow`, `cylinder` | Shapes |
+| `check`, `cross`, `loop`, `burst`, `squiggle`, `hachure` | Marks that point at something |
+| `speechBubble`, `thoughtBubble`, `paperStack`, `progressBar` | Doodles |
+| `person`, `figure` | People. `figure` has poses such as `idea`, `think` and `run` |
+| `icon` | One of 194 icons from [Lucide](https://lucide.dev), by name. `ICON_NAMES` lists them |
+
+Your editor lists the rest, with its types. For any other colour, use a pen of your own: `{ color: INK.green, width: 5 }`.
+
+## Arabic
+
+Write Arabic like any other text. Letters join and marks sit where they should.
+
+```ts
+write("سبورة", { x: 960, baseline: 200, size: 60, align: CENTER, ...pen });
+```
+
+`sabbura dev`, `render`, `sheet` and `check` prepare the letters for you. They save them in `src/data/shaped.json`, so keep the `registerShaped(shaped)` line in your board.
+
+## Follow the words
+
+Give a step a cue, and it starts when that word is spoken:
+
+```ts
+draw(box(200, 400, 400, 200, pen), sketchSpeed, { at: "idea" }),
+```
+
+Cues work once the video has word times, from [a voice or a recording](/docs/narration). `sabbura check` lists each cue and how late its drawing starts.
+
+## Check your work
+
+```bash
+npx sabbura sheet       # one picture with six moments of the video
+npx sabbura overlaps    # drawings that sit on top of each other
+```
+
+## Examples
+
+The repository has [seven example videos](https://github.com/anbturki/sabbura/tree/main/examples): the water cycle in two languages, a camera tour, charts, before and after, and other looks for the board.

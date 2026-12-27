@@ -1,0 +1,32 @@
+{
+  "name": "poc-before-after",
+  "version": "1.0.0",
+  "description": "Before and After",
+  "repository": {},
+  "license": "Apache-2.0",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/paths": "4.0.551",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.551",
+    "roughjs": "4.6.6",
+    "sabbura": "workspace:*"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.551",
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "eslint": "9.39.5",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotionb studio --port 3029",
+    "build": "remotionb bundle",
+    "upgrade": "remotionb upgrade",
+    "lint": "eslint src && tsc",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

@@ -1,0 +1,107 @@
+.canvas {
+  background: var(--board);
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.ledge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  background: var(--ledge);
+  padding: 0.25rem max(clamp(1rem, 4vw, 2.5rem), (100% - 70rem) / 2 + 2.5rem);
+}
+
+.pens {
+  display: flex;
+  align-items: flex-end;
+}
+
+.pen {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 2.75rem;
+  padding: 0 0.3rem 0.4rem;
+  cursor: pointer;
+}
+
+.pen input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.body,
+.allPens {
+  display: block;
+  width: clamp(2rem, 7vw, 4.5rem);
+  height: 0.8rem;
+  border-radius: 0.2rem 0.4rem 0.4rem 0.2rem;
+  /* The dark cap, so every pen reads on the ledge whatever its colour. */
+  border-left: 0.9rem solid #17211c;
+  transition: transform 160ms ease-out;
+}
+
+.allPens {
+  background: linear-gradient(to right, #f2f2ee 20%, #f4ee7c 20% 40%, #f06fd9 40% 60%, #93ee8c 60% 80%, #7f86f6 80%);
+}
+
+.pen:hover .body,
+.pen:hover .allPens {
+  transform: translateY(-0.25rem);
+}
+
+.pen input:checked ~ .body,
+.pen input:checked ~ .allPens {
+  transform: translateY(-0.7rem);
+}
+
+.pen input:focus-visible ~ .body,
+.pen input:focus-visible ~ .allPens {
+  outline: 3px solid var(--color-fd-ring);
+  outline-offset: 3px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: 0.3rem;
+  color: var(--color-fd-foreground);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--color-fd-foreground) 10%, transparent);
+}
+
+.button[aria-pressed='true'] {
+  background: var(--board);
+  color: var(--board-ink);
+}
+
+.button:lang(ar) {
+  font-family: var(--font-ruqaa), serif;
+  font-size: 1.15rem;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-fd-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .allPens {
+    transition: none;
+  }
+}

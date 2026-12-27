@@ -1,0 +1,61 @@
+---
+title: Use the teleprompter
+description: Read your script line by line while you record.
+---
+
+Say yes to the teleprompter in the setup, or add it later:
+
+```bash
+npm install sabbura-teleprompter
+npx sabbura teleprompter add    # copies the lines of src/narration.ts
+```
+
+Then open it:
+
+```bash
+npx sabbura teleprompter
+```
+
+It shows the scripts of all your videos at `http://127.0.0.1:3021`. Only your own computer can open it.
+
+| Do | How |
+| --- | --- |
+| Next or previous part | Space or Down, Up. Pedals and clickers work |
+| Next or previous line | Right, Left |
+| Change a line | Double-click it, or press `e`. The old wording is kept |
+| Comment on words | Select them, then Comment |
+| Mirror the page, or change the text size | The buttons at the top |
+
+In a line, `/` is a short pause and `//` a long one.
+
+## Other forms
+
+```bash
+npx sabbura teleprompter page      # one HTML file to read on a phone
+npx sabbura teleprompter export    # the script as Markdown and PDF
+```
+
+The PDF needs Chrome or Chromium. Set `CHROME_PATH` if it is not found.
+
+## Edit scripts with an AI assistant
+
+The teleprompter has an MCP server, so an assistant that speaks MCP can read your scripts, answer comments and suggest new wordings. A suggestion changes nothing until you accept it.
+
+Give your assistant this command, with the full path of your project:
+
+```json
+{
+  "mcpServers": {
+    "teleprompter": {
+      "command": "npx",
+      "args": ["-y", "sabbura-teleprompter", "mcp", "--root", "/path/to/my-video/videos"]
+    }
+  }
+}
+```
+
+The server runs on your computer and only touches the `teleprompter.json` files in that folder.
+
+## Scripts kept in Kalam
+
+This is optional. [Kalam](https://github.com/anbturki/kalam) is a separate open source project for planning a series of videos and keeping their scripts. If you run it, the same MCP server can read and save the scripts it holds. Replace `--root` and its folder with `--kalam` and the address of Kalam's API. Sabbura does not need Kalam for anything else.

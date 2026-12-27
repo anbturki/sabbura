@@ -1,0 +1,70 @@
+---
+title: Development
+description: Change Sabbura itself.
+---
+
+You need [Bun](https://bun.sh) 1.4.2 or newer and Node.js 22.18 or newer.
+
+```bash
+git clone https://github.com/anbturki/sabbura.git
+cd sabbura
+bun install
+bun run build
+bun run sabbura dev water-cycle
+```
+
+The repository's own `sabbura.config.ts` keeps videos in `examples/`, so every command works on the examples. Open them with `bun run sabbura dev <example>`: the `dev` script inside an example starts Remotion itself, which opens the preview to your whole network.
+
+| Folder | What is in it |
+| --- | --- |
+| `packages/handwriting/src` | The engine, published as `sabbura` |
+| `packages/handwriting/cli` | The `sabbura` command |
+| `packages/handwriting/setup` | The questions, key checks and templates, shared by `sabbura setup` and `create-sabbura` |
+| `packages/create-sabbura` | `npm create sabbura` |
+| `packages/teleprompter` | The teleprompter |
+| `examples` | One video for each part of the engine |
+| `voice` | A Python script that cleans a voice recording |
+| `site` | This website |
+
+## Check a change
+
+```bash
+bun run typecheck
+bun run test
+```
+
+The last test packs the packages, makes a project from them as a stranger would, and renders a video. It downloads a browser, so it takes a few minutes the first time.
+
+Changed something that is drawn? Compare `bun run sabbura sheet <example>` before and after.
+
+## Add an icon
+
+Add its Lucide name to `WANTED` in `packages/handwriting/scripts/icons.ts` and run that file.
+
+## This website
+
+```bash
+cd site
+bun install
+bun run dev        # http://localhost:3565
+```
+
+Its drawings and videos come from the examples. `bun run site:media` in the main folder makes them again, and needs ffmpeg.
+
+To put the site on your own Cloudflare account, change the domain in `site/wrangler.jsonc`, run `bun run build`, then `npx wrangler deploy`. Any host for static files works too: the pages are in `site/out`.
+
+The workflow in `.github/workflows/docs.yml` builds the site on every push to `main`. It publishes only when the repository variable `CLOUDFLARE_ACCOUNT_ID` is set. It also needs the secret `CLOUDFLARE_API_TOKEN` in the `docs-site` environment.
+
+## Versions
+
+Changes are recorded with Changesets:
+
+```bash
+bun run changeset
+bun run version:packages
+bun run pack        # builds, packs and checks the three packages into dist/
+```
+
+## Send a change
+
+Open an issue before a large change. Pull requests are welcome.

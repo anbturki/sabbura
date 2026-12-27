@@ -1,0 +1,9 @@
+import { Config } from "@remotion/cli/config";
+import { createRequire } from "node:module";
+
+// Remotion's preview is open to the whole network by default. This keeps it on this computer.
+createRequire(`${process.cwd()}/`)("sabbura/local-only");
+
+Config.setRspack(true);
+Config.setVideoImageFormat("jpeg");
+Config.setOverwriteOutput(true);

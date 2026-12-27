@@ -1,0 +1,13 @@
+import { makeVideo } from "__ENGINE__";
+import { Composition } from "remotion";
+import settings from "__CONFIG__";
+import { BOARD_SCRIPT } from "./board";
+import media from "./data/media.json";
+import timeline from "./data/timeline.json";
+
+const video = makeVideo(settings, { script: BOARD_SCRIPT, timeline, media });
+export const { PLAN, SYNCED, TIMELINE, FRAMES, PEN } = video;
+
+export const RemotionRoot: React.FC = () => (
+  <Composition id="__ID__" component={video.Video} durationInFrames={FRAMES} fps={video.fps} width={video.width} height={video.height} />
+);

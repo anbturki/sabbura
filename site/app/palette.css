@@ -1,0 +1,51 @@
+/* The board keeps the engine's own slate and pens in both themes; only the wall around it changes. */
+@theme {
+  --font-sans: var(--font-andika), sans-serif;
+  --font-mono: var(--font-red-hat-mono), monospace;
+}
+
+:root {
+  --board: #1e2b25;
+  --board-raised: #2b3b34;
+  --board-ink: #f2f2ee;
+  --board-quiet: #b9c6bf;
+  --board-focus: #f4ee7c;
+
+  --ledge: #b7c2bc;
+  --color-fd-background: #e9eeeb;
+  --color-fd-foreground: #17211c;
+  --color-fd-muted: #dce4df;
+  --color-fd-muted-foreground: #475850;
+  --color-fd-popover: #f5f8f6;
+  --color-fd-popover-foreground: #17211c;
+  --color-fd-card: #dfe7e2;
+  --color-fd-card-foreground: #17211c;
+  --color-fd-border: #c3cec8;
+  --color-fd-primary: #3b3fb5;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #dce4df;
+  --color-fd-secondary-foreground: #17211c;
+  --color-fd-accent: #d2dcd6;
+  --color-fd-accent-foreground: #17211c;
+  --color-fd-ring: #3b3fb5;
+}
+
+.dark {
+  --ledge: #3a4a43;
+  --color-fd-background: #101713;
+  --color-fd-foreground: #e8ede9;
+  --color-fd-muted: #18221d;
+  --color-fd-muted-foreground: #a3b2aa;
+  --color-fd-popover: #1a2520;
+  --color-fd-popover-foreground: #e8ede9;
+  --color-fd-card: #18221d;
+  --color-fd-card-foreground: #e8ede9;
+  --color-fd-border: #2b3932;
+  --color-fd-primary: #f4ee7c;
+  --color-fd-primary-foreground: #17211c;
+  --color-fd-secondary: #1f2b25;
+  --color-fd-secondary-foreground: #e8ede9;
+  --color-fd-accent: #26342d;
+  --color-fd-accent-foreground: #e8ede9;
+  --color-fd-ring: #f4ee7c;
+}

@@ -1,0 +1,27 @@
+---
+title: Introduction
+description: What Sabbura is, and what is in the repository.
+---
+
+Sabbura (سبورة, Arabic for blackboard) is open source code that makes handwritten videos. You describe a board in a TypeScript file: words, boxes, arrows, drawings. Sabbura writes it stroke by stroke with coloured pens and gives you an mp4.
+
+It runs on your own computer. Nothing is uploaded unless you turn on ElevenLabs or Cloudflare yourself.
+
+| Package | What it is |
+| --- | --- |
+| `create-sabbura` | The setup: it asks a few questions and writes a project |
+| `sabbura` | The engine that draws, and the `sabbura` command |
+| `sabbura-teleprompter` | A page that shows your script while you record |
+
+## Limits
+
+- Boards are code. There is no drawing screen.
+- It writes English and Arabic. The English hand is one font, Shadows Into Light. Arabic has two, Aref Ruqaa and Marhey.
+- Your videos stay in a folder inside the project, because they load the engine from its `node_modules`.
+- This is an alpha version: names and settings can still change.
+
+## Licences
+
+Sabbura is [Apache-2.0](https://github.com/anbturki/sabbura/blob/main/LICENSE). Fonts, icons and ported code keep their own licences, listed in [the notices](https://github.com/anbturki/sabbura/blob/main/THIRD_PARTY_NOTICES.md).
+
+Sabbura runs on Remotion, which has [its own licence](https://www.remotion.dev/license). It is free for people and small teams. Larger companies need a paid one.

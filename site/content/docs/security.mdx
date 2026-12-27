@@ -1,0 +1,37 @@
+---
+title: Security
+description: What stays on your computer, what leaves it, and who can open the local pages.
+---
+
+## What leaves your computer
+
+| When | What is sent | Where |
+| --- | --- | --- |
+| The setup checks a key, or you run `sabbura doctor` | The key. For Cloudflare, also half a second of silence | ElevenLabs or Cloudflare |
+| `sabbura voice` | The text of your script | ElevenLabs |
+| `sabbura transcribe` | The sound of your recording | Cloudflare Workers AI |
+| The first render | A request for a browser | Remotion's download server |
+
+Sabbura has no analytics. Remotion is a separate project with its own rules.
+
+## Keys
+
+- The ones you type are saved in `.env.sabbura`, which only your user can read. The setup makes sure git ignores it.
+- One that comes from your environment is used, but never saved.
+- They are hidden while you type and never printed.
+- They are never taken from a flag, so they do not end up in your shell history.
+- They are not in `.env`, because Remotion puts everything in that file on the pages it opens. Sabbura also starts Remotion without your keys and without your `.env`. If a video needs values from `.env`, add `-- --env-file=.env`.
+
+## Local pages
+
+The **teleprompter** and the **preview** (`sabbura dev`) answer only this computer, on `127.0.0.1`. They refuse requests from other websites open in your browser.
+
+The preview is Remotion Studio, which on its own opens to the whole network. `sabbura` keeps it closed, and so does the line about `sabbura/local-only` in `remotion.config.ts` when you start Remotion yourself. Keep that line: without it, people on the same network can read your project's code and add files to it.
+
+## Your boards are code
+
+`sabbura` runs the TypeScript in your project. Only open projects you trust, as with any code.
+
+## Report a problem
+
+Use "Report a vulnerability" on the [Security tab](https://github.com/anbturki/sabbura/security). Please do not open a public issue for it.

@@ -1,0 +1,55 @@
+---
+title: Add a voice
+description: Your own recording, or a voice made by ElevenLabs.
+---
+
+Put what is said in `videos/<name>/src/narration.ts`, one phrase per line:
+
+```ts
+import type { NarrationPhrase } from "sabbura";
+
+export const NARRATION: NarrationPhrase[] = [
+  { text: "Every video starts with an idea." },
+  { text: "Write it down, and the pen draws it.", pauseAfter: 1 },
+];
+```
+
+`pauseAfter` is extra silence, in seconds, so the pen can catch up.
+
+## Your own recording
+
+```bash
+npx sabbura recording take.mp4     # adds the voice, or the video of you
+npx sabbura transcribe take.mp4    # the same, and finds when you say each word
+```
+
+A video of you is shown in a circle in the corner. To fill the screen for some phrases, list their numbers: `--full 0,3`.
+
+`transcribe` sends the sound to Whisper on Cloudflare Workers AI, two minutes at a time. It cost about $0.0005 a minute in December 2026. It listens in the language of your settings. Use `--language` for another one.
+
+No recording yet? `npx sabbura estimate` guesses the word times from the script, so you can place cues before you record.
+
+## ElevenLabs
+
+```bash
+npx sabbura voice --dry    # shows the text and how many characters it is
+npx sabbura voice          # makes the voice and the word times
+```
+
+This uses your ElevenLabs credits. The answer is saved, so changing only the pauses sends nothing. Changing a word reads the whole script again.
+
+One video can have its own voice. Export it from `narration.ts`:
+
+```ts
+import type { VoiceSpec } from "sabbura";
+
+export const VOICE: VoiceSpec = { id: "your-voice-id", name: "Narrator", model: "eleven_multilingual_v2", seed: 7 };
+```
+
+## Is it on time?
+
+```bash
+npx sabbura check
+```
+
+It shows when each word is said, when its drawing starts, and how much the pen had to speed up. If a drawing is late, make it smaller, add a `pauseAfter`, or tie it to an earlier word.

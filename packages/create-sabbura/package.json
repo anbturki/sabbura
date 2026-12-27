@@ -1,0 +1,42 @@
+{
+  "name": "create-sabbura",
+  "version": "0.1.0-alpha.1",
+  "description": "Start a project for handwritten board videos",
+  "license": "Apache-2.0",
+  "author": "Ali Turki",
+  "homepage": "https://sabbura.aliturki.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/sabbura.git",
+    "directory": "packages/create-sabbura"
+  },
+  "bugs": {
+    "url": "https://github.com/anbturki/sabbura/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "create-sabbura": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "bun ../../scripts/build.ts create-sabbura",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@clack/prompts": "1.9.0",
+    "magicast": "0.6.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "5.9.3"
+  }
+}

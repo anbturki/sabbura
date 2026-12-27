@@ -1,0 +1,150 @@
+.board {
+  background: var(--board);
+  color: var(--board-ink);
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem 3rem;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 0.5rem;
+}
+
+.title {
+  font-family: var(--font-hand), cursive;
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 4.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.start {
+  display: grid;
+  align-content: end;
+  gap: 1rem;
+  color: var(--board-quiet);
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+}
+
+.wall {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 6rem);
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.wall > * {
+  min-width: 0;
+}
+
+.wall h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.wall a {
+  color: var(--color-fd-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.wall a:focus-visible,
+.code:focus-visible {
+  outline: 3px solid var(--color-fd-ring);
+  outline-offset: 3px;
+}
+
+.lead {
+  max-width: 42rem;
+  margin-top: 0.75rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.clips {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+
+.clips video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--board);
+}
+
+.clips figcaption {
+  margin-top: 0.6rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.sample {
+  margin-top: 1.75rem;
+  background: var(--board);
+}
+
+.code {
+  overflow-x: auto;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.code pre {
+  background: none !important;
+}
+
+.result {
+  max-width: 48rem;
+  padding: 0.5rem clamp(0.5rem, 2vw, 1.25rem) 1.5rem;
+}
+
+.features {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin-top: 1.75rem;
+}
+
+.features dt {
+  font-weight: 700;
+}
+
+.features dd {
+  max-width: 34rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.pair {
+  display: grid;
+  gap: inherit;
+}
+
+.pair ul {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+  color: var(--color-fd-muted-foreground);
+}
+
+@media (min-width: 48rem) {
+  .clips,
+  .features,
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pair {
+    gap: 3rem;
+  }
+}

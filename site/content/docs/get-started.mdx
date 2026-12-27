@@ -1,0 +1,98 @@
+---
+title: Get started
+description: From nothing to a video file.
+---
+
+You need [Node.js](https://nodejs.org) 22.18 or newer. A project takes about 900 MB of disk.
+
+On Linux, the browser also needs some system libraries. On Debian, or in a container such as `node:22`:
+
+```bash
+apt-get update && apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libatk-bridge2.0-0
+```
+
+For Ubuntu and others, see [Remotion's list](https://www.remotion.dev/docs/miscellaneous/linux-dependencies).
+
+## Create a project
+
+```bash
+npm create sabbura@latest my-video
+```
+
+With Bun:
+
+```bash
+bun create sabbura my-video
+```
+
+The setup asks for:
+
+- the video's name, which is written on the board
+- the language, the shape and the frame rate
+- the board's colour and two pens
+- who speaks: nobody, you, or ElevenLabs
+- whether the drawings should follow your words, if you record yourself
+- where to keep your videos, and whether you want the teleprompter
+
+Press Enter to take the suggested answer. Nothing is written before the last answer, so Ctrl+C leaves no files behind.
+
+## See it and make the file
+
+```bash
+cd my-video
+npm run dev       # see it in the browser while you change it
+npm run render    # make the mp4
+```
+
+The first render downloads a browser to draw with, about 95 MB. The video is saved in `videos/<name>/out/`.
+
+What is drawn is in `videos/<name>/src/board.ts`. Change a word, save, and the preview draws it again. [Write a board](/docs/boards) explains the file.
+
+## Keys
+
+Keys are optional. The setup checks each one with the real service, then saves it in `.env.sabbura`. Git ignores that file and only your user can read it. A key that is already in your environment is used, but not saved.
+
+| Key | What it is for | Where to get it | Without it |
+| --- | --- | --- | --- |
+| ElevenLabs API key | Reads your script aloud | [API keys](https://elevenlabs.io/app/settings/api-keys), with Text to Speech, Voices (read) and Models (read) | `sabbura voice` does not work |
+| Cloudflare account ID and API token | Finds when you say each word of a recording | Workers AI in the Cloudflare dashboard, then Use REST API | `sabbura transcribe` does not work. `sabbura recording` still adds your recording |
+
+## Without questions
+
+Every answer is also a flag, for scripts. Keys come from the environment.
+
+```bash
+npm create sabbura@latest my-video -- --yes --language ar --shape vertical --board slate
+```
+
+`npm create sabbura@latest -- --help` lists the flags.
+
+## Change your mind later
+
+```bash
+npx sabbura setup
+```
+
+It starts from your current answers and keeps saved keys unless you replace them. Your comments and other settings in `sabbura.config.ts` stay as they are.
+
+## Update
+
+```bash
+npm install sabbura@latest
+npx sabbura doctor
+```
+
+`doctor` says if Remotion needs another version, and checks your keys.
+
+## Remove it
+
+Delete the project folder. Everything is inside it, the downloaded browser too.
+
+## When something fails
+
+| You see | Do |
+| --- | --- |
+| `Cannot find native binding` | A download was cut off. Delete `node_modules` and `package-lock.json`, then run `npm install` |
+| `is not empty. Choose another folder` | The setup never writes into a folder with files in it |
+| A port is in use | Change `studio.port` or `teleprompter.port` in the [settings](/docs/configuration) |
+| Anything else | Run it again with `SABBURA_DEBUG=1` in front to see where it stopped |

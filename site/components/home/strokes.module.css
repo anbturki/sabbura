@@ -1,0 +1,33 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--length) calc(var(--length) + 2);
+  animation: write var(--for) cubic-bezier(0.37, 0, 0.63, 1) var(--at) both;
+}
+
+@keyframes write {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: var(--length);
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke {
+    animation: none;
+  }
+}

@@ -1,0 +1,51 @@
+import {
+  applySettings,
+  arrow,
+  box,
+  CENTER,
+  check,
+  draw,
+  line,
+  lineWidth,
+  pause,
+  registerShaped,
+  RTL,
+  segmentsOf,
+  write,
+  writeLine,
+  type Step,
+} from "__ENGINE__";
+import settings from "__CONFIG__";
+import shaped from "./data/shaped.json";
+
+registerShaped(shaped);
+const { width, height, direction, pen, accent, writeSpeed, sketchSpeed } = applySettings(settings);
+const middle = { x: width / 2, y: height / 2 };
+
+const TITLE = segmentsOf(__TITLE__);
+const TITLE_SIZE = Math.min(60, (60 * width * 0.8) / lineWidth(TITLE, 60));
+const titleHalf = lineWidth(TITLE, TITLE_SIZE) / 2;
+const titleY = height * 0.22;
+
+const BOX = { w: width * 0.28, h: 150 };
+// Arabic reads right to left, so its first box is on the right.
+const forward = direction === RTL ? -1 : 1;
+const firstX = middle.x - forward * width * 0.25;
+const secondX = middle.x + forward * width * 0.25;
+const boxEdge = BOX.w / 2 + 16;
+
+const labelledBox = (text: string, x: number) => [
+  ...box(x - BOX.w / 2, middle.y - BOX.h / 2, BOX.w, BOX.h, pen),
+  ...write(text, { x, baseline: middle.y + 16, size: 44, align: CENTER, ...pen }),
+];
+
+export const BOARD_SCRIPT: Step[] = [
+  pause(0.4),
+  draw(writeLine(TITLE, { x: middle.x, baseline: titleY, size: TITLE_SIZE, align: CENTER, direction, ...pen }), writeSpeed),
+  draw(line([middle.x - titleHalf, titleY + 40], [middle.x + titleHalf, titleY + 34], accent), sketchSpeed),
+  draw(labelledBox("__FIRST__", firstX), writeSpeed__CUE_1__),
+  draw(arrow([[firstX + forward * boxEdge, middle.y], [secondX - forward * boxEdge, middle.y]], accent), sketchSpeed__CUE_2__),
+  draw(labelledBox("__SECOND__", secondX), writeSpeed),
+  draw(check(secondX, middle.y + BOX.h, 60, accent), sketchSpeed__CUE_3__),
+  pause(2),
+];

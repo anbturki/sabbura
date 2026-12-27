@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+__pycache__/
+.venv*/
+
+# renders, recordings and intermediates
+out/
+work/
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.mp3
+!examples/poc-motion/public/pen-scratch.wav
+!examples/water-cycle/public/sfx/pen-scratch.wav
+!site/public/media/*.mp4
