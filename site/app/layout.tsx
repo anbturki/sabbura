@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Provider } from "@/components/provider";
 import { fontVariables } from "@/lib/fonts";
 import { appName, basePath } from "@/lib/shared";
@@ -17,6 +18,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
         <Provider>{children}</Provider>
+        <Script src={`${basePath}/visits.js`} />
       </body>
     </html>
   );
